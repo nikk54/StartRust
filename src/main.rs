@@ -1,12 +1,18 @@
 use std::io;
+use std::io::BufRead;
 
 fn main() {
-    // Already done for you: read one line of input into `name` and drop the
-    // Enter key from its end. A later lesson explains how this works.
-    let mut line = String::new();
-    io::stdin().read_line(&mut line).unwrap();
-    let name = line.trim_end_matches(|c| c == '\r' || c == '\n');
-    println!("Hello, {}!", name);
-    print!("Welcome to Rust.");
-    let _ = name;
+    let stdin = io::stdin();
+    let mut lines = stdin.lock().lines();
+    let first = lines.next().unwrap().unwrap();
+    let second = lines.next().unwrap().unwrap();
+    let first = first.trim();
+    let first: i64 = first.parse().unwrap();
+    let second = second.trim();
+    let second: i64 = second.parse().unwrap();
+    let mut res = 0;
+    res += first;
+    println!("{}", res);
+    res += second;
+    println!("{}", res);
 }
