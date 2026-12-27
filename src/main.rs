@@ -3,12 +3,11 @@ use std::io::BufRead;
 
 fn main() {
     let stdin = io::stdin();
-    let line: String = stdin.lock().lines().next().unwrap().unwrap();
-    let res1: String = line.trim().to_uppercase();
-    print!(
-        "{}\n{}\n{}",
-        res1,
-        line.trim().chars().count(),
-        line.trim().len()
-    );
+    let mut lines = stdin.lock().lines();
+    let name = lines.next().unwrap().unwrap();
+    let age: i32 = lines.next().unwrap().unwrap().trim().parse().unwrap();
+    let height: f32 = lines.next().unwrap().unwrap().trim().parse().unwrap();
+    println!("[{:<10}]", name);
+    println!("Age: {:03}", age);
+    println!("Height: {:.2} m", height);
 }
